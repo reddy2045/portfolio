@@ -19,6 +19,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import { profileLinks } from '../data/portfolioData';
+import BreathBloom from './ui/breath-bloom';
 
 // Animation variants
 const containerVariants = {
@@ -170,100 +171,60 @@ export const Contact: React.FC = () => {
   return (
     <motion.section
       id="contact"
-      className="relative py-16 md:py-24 bg-gradient-to-b from-white to-slate-50/50 border-b border-slate-200 overflow-hidden"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      className="relative py-10 md:py-14 bg-[#f7f7f4] border-b border-[#deded8] overflow-hidden"
+      initial="visible"
+      animate="visible"
       variants={containerVariants}
     >
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 45, 0],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
-        <motion.div
-          className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.3, 1],
-            rotate: [0, -45, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: 'linear',
-            delay: 2,
-          }}
-        />
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-500/3 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-      </div>
+      <BreathBloom />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
-        <motion.div className="flex flex-col items-start mb-12" variants={itemVariants}>
+        <motion.div className="flex flex-col items-start mb-6" variants={itemVariants}>
           <motion.div
-            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/50 text-emerald-800 text-[11px] font-mono font-semibold uppercase tracking-wider"
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-red-50 to-red-50 border border-red-200/50 text-[#b82d20] text-[11px] font-mono font-semibold uppercase tracking-wider"
             whileHover={{ scale: 1.03 }}
           >
             <motion.span
               animate={{ rotate: [0, 10, -10, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <Mail className="w-4 h-4 text-emerald-600" />
+              <Mail className="w-4 h-4 text-[#ff4a35]" />
             </motion.span>
             <span>Direct Outreach</span>
           </motion.div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mt-4">
-            Let's <span className="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">Connect</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1b1b1b] tracking-tight leading-tight mt-4">
+            Let's <span className="bg-gradient-to-r from-[#ff4a35] to-[#ff4a35] bg-clip-text text-transparent">Connect</span>
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+          <p className="text-[#686860] text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
             Interested in discussing an internship, junior data analyst opening, or analytics engineering project? Drop a line below or reach out directly.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mt-5" />
+          <div className="w-20 h-1 bg-gradient-to-r from-red-500 to-red-500 rounded-full mt-5" />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
           {/* Left Column: Direct Contact Details & Links */}
           <motion.div className="lg:col-span-5 space-y-4" variants={itemVariants}>
             {/* Email Card */}
             <motion.div
-              className="p-5 rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-300/80 shadow-sm hover:shadow-md transition-all duration-300"
+              className="p-5 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#deded8]/80 hover:border-red-300/80 shadow-sm hover:shadow-md transition-all duration-300"
               variants={cardVariants}
               whileHover="hover"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase text-slate-500 flex items-center gap-1.5 font-semibold">
-                  <Mail className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-xs font-mono uppercase text-[#85857e] flex items-center gap-1.5 font-semibold">
+                  <Mail className="w-3.5 h-3.5 text-[#ff4a35]" />
                   <span>Email Address</span>
                 </span>
                 <motion.button
                   onClick={() => handleCopy(profileLinks.email, 'email')}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700 hover:text-emerald-800 font-semibold transition-colors"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[#cc3525] hover:text-[#b82d20] font-semibold transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   {copiedField === 'email' ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-700" />
+                      <Check className="w-3 h-3 text-[#cc3525]" />
                       <span>Copied!</span>
                     </>
                   ) : (
@@ -276,7 +237,7 @@ export const Contact: React.FC = () => {
               </div>
               <a
                 href={`mailto:${profileLinks.email}`}
-                className="text-sm sm:text-base font-semibold text-slate-900 hover:text-emerald-700 transition-colors font-mono break-all"
+                className="text-sm sm:text-base font-semibold text-[#1b1b1b] hover:text-[#cc3525] transition-colors font-mono break-all"
               >
                 {profileLinks.email}
               </a>
@@ -284,24 +245,24 @@ export const Contact: React.FC = () => {
 
             {/* LinkedIn Card */}
             <motion.div
-              className="p-5 rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200/80 hover:border-cyan-300/80 shadow-sm hover:shadow-md transition-all duration-300"
+              className="p-5 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#deded8]/80 hover:border-red-300/80 shadow-sm hover:shadow-md transition-all duration-300"
               variants={cardVariants}
               whileHover="hover"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase text-slate-500 flex items-center gap-1.5 font-semibold">
-                  <Linkedin className="w-3.5 h-3.5 text-cyan-600" />
+                <span className="text-xs font-mono uppercase text-[#85857e] flex items-center gap-1.5 font-semibold">
+                  <Linkedin className="w-3.5 h-3.5 text-[#ff4a35]" />
                   <span>LinkedIn Profile</span>
                 </span>
                 <motion.button
                   onClick={() => handleCopy(linkedinUrl, 'linkedin')}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono text-cyan-700 hover:text-cyan-800 font-semibold transition-colors"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-[#cc3525] hover:text-[#b82d20] font-semibold transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   {copiedField === 'linkedin' ? (
                     <>
-                      <Check className="w-3 h-3 text-cyan-700" />
+                      <Check className="w-3 h-3 text-[#cc3525]" />
                       <span>Copied!</span>
                     </>
                   ) : (
@@ -316,7 +277,7 @@ export const Contact: React.FC = () => {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm sm:text-base font-semibold text-slate-900 hover:text-cyan-700 transition-colors font-mono break-all flex items-center gap-1.5"
+                className="text-sm sm:text-base font-semibold text-[#1b1b1b] hover:text-[#cc3525] transition-colors font-mono break-all flex items-center gap-1.5"
               >
                 linkedin.com/in/gundluru-reddy-ganesh
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -325,12 +286,12 @@ export const Contact: React.FC = () => {
 
             {/* GitHub Card */}
             <motion.div
-              className="p-5 rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200/80 hover:border-purple-300/80 shadow-sm hover:shadow-md transition-all duration-300"
+              className="p-5 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#deded8]/80 hover:border-purple-300/80 shadow-sm hover:shadow-md transition-all duration-300"
               variants={cardVariants}
               whileHover="hover"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono uppercase text-slate-500 flex items-center gap-1.5 font-semibold">
+                <span className="text-xs font-mono uppercase text-[#85857e] flex items-center gap-1.5 font-semibold">
                   <Github className="w-3.5 h-3.5 text-purple-600" />
                   <span>GitHub Repositories</span>
                 </span>
@@ -357,7 +318,7 @@ export const Contact: React.FC = () => {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm sm:text-base font-semibold text-slate-900 hover:text-purple-700 transition-colors font-mono break-all flex items-center gap-1.5"
+                className="text-sm sm:text-base font-semibold text-[#1b1b1b] hover:text-purple-700 transition-colors font-mono break-all flex items-center gap-1.5"
               >
                 github.com/reddy2045
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -366,25 +327,25 @@ export const Contact: React.FC = () => {
 
             {/* Quick Status Box */}
             <motion.div
-              className="p-5 rounded-2xl bg-gradient-to-r from-slate-50/80 to-white border border-slate-200/80 text-xs text-slate-600 space-y-2.5"
+              className="p-5 rounded-2xl bg-gradient-to-r from-slate-50/80 to-white border border-[#deded8]/80 text-xs text-[#686860] space-y-2.5"
               variants={cardVariants}
             >
-              <div className="flex items-center gap-2.5 text-slate-700">
+              <div className="flex items-center gap-2.5 text-[#464640]">
                 <motion.div
                   animate={floatVariants.animate}
                   variants={floatVariants}
                 >
-                  <MapPin className="w-4 h-4 text-emerald-600" />
+                  <MapPin className="w-4 h-4 text-[#ff4a35]" />
                 </motion.div>
                 <span>Location: {profileLinks.location} (Open to On-site / Hybrid / Remote)</span>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-700">
-                <Clock className="w-4 h-4 text-teal-600" />
+              <div className="flex items-center gap-2.5 text-[#464640]">
+                <Clock className="w-4 h-4 text-[#ff4a35]" />
                 <span>Response Time: Typically within 24 hours</span>
               </div>
-              <div className="flex items-center gap-2.5 text-slate-700 pt-1.5 border-t border-slate-200/50">
+              <div className="flex items-center gap-2.5 text-[#464640] pt-1.5 border-t border-[#deded8]/50">
                 <Briefcase className="w-4 h-4 text-amber-600" />
-                <span>Open to: Data Analyst • Analytics Engineer • Internship</span>
+                <span>Open to: Data Analyst | Analytics Engineer | Internship</span>
               </div>
             </motion.div>
           </motion.div>
@@ -392,13 +353,13 @@ export const Contact: React.FC = () => {
           {/* Right Column: Interactive Contact Form */}
           <motion.div className="lg:col-span-7" variants={itemVariants}>
             <motion.div
-              className="p-6 sm:p-8 rounded-2xl bg-white/90 backdrop-blur-sm border border-slate-200/80 shadow-lg hover:shadow-xl transition-shadow duration-300 relative overflow-hidden"
+              className="p-6 sm:p-8 rounded-2xl bg-white/90 backdrop-blur-sm border border-[#deded8]/80 shadow-lg hover:shadow-xl transition-shadow duration-300 relative overflow-hidden"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
               {/* Decorative gradient line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 via-red-500 to-red-500" />
 
               {isSubmitted ? (
                 <motion.div
@@ -408,18 +369,18 @@ export const Contact: React.FC = () => {
                   transition={{ duration: 0.4 }}
                 >
                   <motion.div
-                    className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600"
+                    className="w-16 h-16 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-[#ff4a35]"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
                   >
                     <CheckCircle2 className="w-8 h-8" />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-slate-900">
+                  <h3 className="text-xl font-bold text-[#1b1b1b]">
                     Thank You for Reaching Out!
                   </h3>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    <span className="text-emerald-700 font-semibold">✓ Message sent successfully! I'll get back to you within 24 hours.</span>
+                  <p className="text-sm text-[#686860] max-w-md mx-auto leading-relaxed">
+                    <span className="text-[#cc3525] font-semibold">Message sent successfully! I'll get back to you within 24 hours.</span>
                   </p>
                   <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
                     <a
@@ -428,14 +389,14 @@ export const Contact: React.FC = () => {
                       )}&body=${encodeURIComponent(
                         `Hi Reddy Ganesh,\n\n${submittedData.message}\n\nFrom: ${submittedData.name} (${submittedData.email})`
                       )}`}
-                      className="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 inline-flex items-center gap-2 shadow-md hover:shadow-lg"
+                      className="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#ff4a35] to-[#ff4a35] hover:from-[#cc3525] hover:to-[#cc3525] transition-all duration-300 inline-flex items-center gap-2 shadow-md hover:shadow-lg"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Mail App</span>
                     </a>
                     <motion.button
                       onClick={resetForm}
-                      className="px-4 py-2.5 rounded-xl text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+                      className="px-4 py-2.5 rounded-xl text-xs font-medium text-[#464640] bg-[#eeeeea] hover:bg-slate-200 transition-colors"
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                     >
@@ -448,8 +409,8 @@ export const Contact: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Name */}
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-mono text-slate-700 mb-1.5 font-semibold">
-                        Your Name <span className="text-emerald-600">*</span>
+                      <label htmlFor="contact-name" className="block text-xs font-mono text-[#464640] mb-1.5 font-semibold">
+                        Your Name <span className="text-[#ff4a35]">*</span>
                       </label>
                       <input
                         type="text"
@@ -460,9 +421,9 @@ export const Contact: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Sharma"
-                        className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border ${
-                          errors.name ? 'border-red-500 focus:border-red-500' : 'border-slate-200 focus:border-emerald-600'
-                        } text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200`}
+                        className={`w-full px-3.5 py-2.5 rounded-xl bg-[#f7f7f4]/70 border ${
+                          errors.name ? 'border-red-500 focus:border-red-500' : 'border-[#deded8] focus:border-[#ff4a35]'
+                        } text-sm text-[#1b1b1b] placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200`}
                       />
                       {errors.name && (
                         <motion.span
@@ -477,8 +438,8 @@ export const Contact: React.FC = () => {
 
                     {/* Email */}
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-mono text-slate-700 mb-1.5 font-semibold">
-                        Your Email <span className="text-emerald-600">*</span>
+                      <label htmlFor="contact-email" className="block text-xs font-mono text-[#464640] mb-1.5 font-semibold">
+                        Your Email <span className="text-[#ff4a35]">*</span>
                       </label>
                       <input
                         type="email"
@@ -489,9 +450,9 @@ export const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="alex@company.com"
-                        className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border ${
-                          errors.email ? 'border-red-500 focus:border-red-500' : 'border-slate-200 focus:border-emerald-600'
-                        } text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200`}
+                        className={`w-full px-3.5 py-2.5 rounded-xl bg-[#f7f7f4]/70 border ${
+                          errors.email ? 'border-red-500 focus:border-red-500' : 'border-[#deded8] focus:border-[#ff4a35]'
+                        } text-sm text-[#1b1b1b] placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200`}
                       />
                       {errors.email && (
                         <motion.span
@@ -507,8 +468,8 @@ export const Contact: React.FC = () => {
 
                   {/* Subject */}
                   <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-mono text-slate-700 mb-1.5 font-semibold">
-                      Subject <span className="text-emerald-600">*</span>
+                    <label htmlFor="contact-subject" className="block text-xs font-mono text-[#464640] mb-1.5 font-semibold">
+                      Subject <span className="text-[#ff4a35]">*</span>
                     </label>
                     <input
                       type="text"
@@ -519,9 +480,9 @@ export const Contact: React.FC = () => {
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="e.g. Data Analyst Opportunity / Interview Request"
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border ${
-                        errors.subject ? 'border-red-500 focus:border-red-500' : 'border-slate-200 focus:border-emerald-600'
-                      } text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200`}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#f7f7f4]/70 border ${
+                        errors.subject ? 'border-red-500 focus:border-red-500' : 'border-[#deded8] focus:border-[#ff4a35]'
+                      } text-sm text-[#1b1b1b] placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200`}
                     />
                     {errors.subject && (
                       <motion.span
@@ -536,8 +497,8 @@ export const Contact: React.FC = () => {
 
                   {/* Message */}
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-mono text-slate-700 mb-1.5 font-semibold">
-                      Message <span className="text-emerald-600">*</span>
+                    <label htmlFor="contact-message" className="block text-xs font-mono text-[#464640] mb-1.5 font-semibold">
+                      Message <span className="text-[#ff4a35]">*</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -548,9 +509,9 @@ export const Contact: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Write your note or opportunity details here..."
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50/70 border ${
-                        errors.message ? 'border-red-500 focus:border-red-500' : 'border-slate-200 focus:border-emerald-600'
-                      } text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200 resize-none`}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#f7f7f4]/70 border ${
+                        errors.message ? 'border-red-500 focus:border-red-500' : 'border-[#deded8] focus:border-[#ff4a35]'
+                      } text-sm text-[#1b1b1b] placeholder:text-slate-400 focus:outline-none focus:bg-white transition-all duration-200 resize-none`}
                     />
                     {errors.message && (
                       <motion.span
@@ -579,7 +540,7 @@ export const Contact: React.FC = () => {
                   <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#ff4a35] to-[#ff4a35] hover:from-[#cc3525] hover:to-[#cc3525] transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group"
                     variants={buttonVariants}
                     initial="idle"
                     whileHover="hover"
@@ -607,7 +568,7 @@ export const Contact: React.FC = () => {
 
                   {/* Trust badge */}
                   <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono pt-2">
-                    <Sparkles className="w-3 h-3 text-emerald-500" />
+                    <Sparkles className="w-3 h-3 text-red-500" />
                     <span>Your message is encrypted and sent securely via EmailJS</span>
                   </div>
                 </form>

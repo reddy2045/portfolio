@@ -98,5 +98,5 @@ export const Analytics: React.FC = () => {
     setSortAsc(false);
   };
 
- 
+  return null;
 };

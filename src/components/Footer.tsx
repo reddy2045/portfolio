@@ -27,34 +27,34 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-slate-900 text-slate-400 border-t border-slate-800 py-14">
+    <footer className="bg-[#1b1b1b] text-[#d6d6d0] border-t border-[#343431] py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-800">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-[#343431]">
           {/* Brand and Description */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-mono font-bold text-xs text-emerald-400">
+              <div className="w-8 h-8 rounded-lg bg-[#ff4a35]/10 border border-[#ff4a35]/40 flex items-center justify-center font-mono font-bold text-xs text-[#ff6b5d]">
                 RG
               </div>
-              <span className="text-lg font-bold text-slate-100 tracking-tight">
+              <span className="text-lg font-bold text-white tracking-tight">
                 {profileLinks.name}
               </span>
             </div>
-            <p className="text-xs font-mono text-emerald-400 mb-1">
+            <p className="text-xs font-mono text-[#ff6b5d] mb-1">
               Data Analyst | Analytics & Technology
             </p>
-            <p className="text-xs text-slate-400 max-w-sm">
+            <p className="text-xs text-[#b8b8b1] max-w-sm">
               Transforming complex datasets into clear, actionable business intelligence with Python, SQL, and Power BI.
             </p>
           </div>
 
           {/* Quick Nav Links */}
-          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
+          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs font-medium text-[#d6d6d0]">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="hover:text-emerald-400 transition-colors"
+                className="hover:text-[#ff6b5d] transition-colors"
               >
                 {link.name}
               </a>
@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn profile"
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 transition-colors"
+              className="p-2 rounded-xl bg-[#292927] text-[#d6d6d0] hover:text-[#ff6b5d] border border-[#454540] hover:border-[#ff4a35]/50 shadow-sm transition-colors"
             >
               <Linkedin className="w-4 h-4" />
             </a>
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub profile"
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 transition-colors"
+              className="p-2 rounded-xl bg-[#292927] text-[#d6d6d0] hover:text-[#ff6b5d] border border-[#454540] hover:border-[#ff4a35]/50 shadow-sm transition-colors"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
             <a
               href={`mailto:${profileLinks.email}`}
               aria-label="Email Reddy Ganesh"
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 transition-colors"
+              className="p-2 rounded-xl bg-[#292927] text-[#d6d6d0] hover:text-[#ff6b5d] border border-[#454540] hover:border-[#ff4a35]/50 shadow-sm transition-colors"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
             <button
               onClick={scrollToTop}
               id="footer-back-to-top-btn"
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition-colors ml-2"
+              className="p-2 rounded-xl bg-[#ff4a35] hover:bg-[#cc3525] text-white border border-[#ff4a35] shadow-sm transition-colors ml-2"
               title="Back to top"
               aria-label="Scroll back to top"
             >
@@ -104,11 +104,11 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 font-mono gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#9e9e96] font-mono gap-4">
           <div>
             © 2026 {profileLinks.name}. All rights reserved.
           </div>
-          <div className="flex items-center gap-1.5 text-slate-400">
+          <div className="flex items-center gap-1.5 text-[#9e9e96]">
             <span>Built with React, TypeScript & Tailwind CSS</span>
           </div>
         </div>

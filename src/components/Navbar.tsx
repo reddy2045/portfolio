@@ -33,7 +33,7 @@ const linkVariants = {
     y: 0,
     transition: { delay: i * 0.05, duration: 0.3, ease: 'easeOut' },
   }),
-  hover: { scale: 1.05, color: '#10b981' },
+  hover: { scale: 1.05, color: '#f97316' },
 };
 
 const mobileDrawerVariants = {
@@ -105,7 +105,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
     { name: 'Analytics', href: '#analytics' },
     { name: 'Education', href: '#education' },
     { name: 'Certifications', href: '#certifications' },
-    { name: 'Resume', href: '#resume' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -156,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
         transition={{ duration: 1 }}
       >
         <motion.div
-          className="absolute -top-20 -right-20 w-60 h-60 bg-emerald-500/5 rounded-full blur-2xl"
+          className="absolute -top-20 -right-20 w-60 h-60 bg-orange-500/5 rounded-full blur-2xl"
           animate={{
             x: [0, 30, -20, 0],
             y: [0, -20, 10, 0],
@@ -164,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
           transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute -bottom-20 -left-20 w-60 h-60 bg-cyan-500/5 rounded-full blur-2xl"
+          className="absolute -bottom-20 -left-20 w-60 h-60 bg-amber-500/5 rounded-full blur-2xl"
           animate={{
             x: [0, -30, 20, 0],
             y: [0, 20, -10, 0],
@@ -179,15 +178,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
           <motion.a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg"
             id="navbar-brand-logo"
             variants={logoVariants}
             initial="initial"
             animate="animate"
             whileHover={{ scale: 1.02 }}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-600 p-[1.5px] shadow-sm shadow-emerald-500/20 group-hover:shadow-emerald-500/30 transition-all duration-300">
-              <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center font-mono font-bold text-sm tracking-wider text-emerald-700 group-hover:text-emerald-800 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 p-[1.5px] shadow-sm shadow-orange-500/20 group-hover:shadow-orange-500/30 transition-all duration-300">
+              <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center font-mono font-bold text-sm tracking-wider text-orange-700 group-hover:text-orange-800 transition-colors">
                 RG
               </div>
             </div>
@@ -195,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
               <span className="font-bold text-base sm:text-lg text-slate-900 tracking-tight flex items-center gap-1.5">
                 Reddy Ganesh
                 <motion.span
-                  className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"
+                  className="inline-block w-1.5 h-1.5 rounded-full bg-orange-500"
                   animate={{ scale: [1, 1.4, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 />
@@ -224,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
                   whileHover="hover"
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? 'text-emerald-700 bg-emerald-50 font-semibold'
+                      ? 'text-orange-700 bg-orange-50 font-semibold'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
@@ -243,7 +242,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
               whileHover="hover"
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors duration-200 ${
                 activeSection === 'contact'
-                  ? 'text-emerald-700 bg-emerald-50 font-semibold'
+                  ? 'text-orange-700 bg-orange-50 font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
@@ -257,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
             <div className="relative" id="resume-dropdown">
               <motion.button
                 onClick={() => setResumeDropdownOpen(!resumeDropdownOpen)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all duration-200 shadow-xs group"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-all duration-200 shadow-xs group"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -269,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
                 </motion.span>
-                <span className="ml-1 text-[9px] font-mono bg-emerald-200 text-emerald-800 px-1.5 py-0.5 rounded-full">
+                <span className="ml-1 text-[9px] font-mono bg-orange-200 text-orange-800 px-1.5 py-0.5 rounded-full">
                   PDF
                 </span>
               </motion.button>
@@ -287,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
                       onClick={handleDownload}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors rounded-t-xl"
                     >
-                      <Download className="w-4 h-4 text-emerald-600" />
+                      <Download className="w-4 h-4 text-orange-600" />
                       <span>Download PDF</span>
                       <span className="ml-auto text-[9px] text-slate-400 font-mono">.pdf</span>
                     </button>
@@ -296,7 +295,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
                         onClick={handlePreview}
                         className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors rounded-b-xl border-t border-slate-100"
                       >
-                        <Eye className="w-4 h-4 text-cyan-600" />
+                        <Eye className="w-4 h-4 text-amber-600" />
                         <span>Preview ATS Summary</span>
                         <Sparkles className="w-3 h-3 text-amber-400 ml-auto" />
                       </button>
@@ -311,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
               id="navbar-connect-btn"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-all duration-200 shadow-sm shadow-emerald-600/20 hover:shadow-emerald-600/30 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-all duration-200 shadow-sm shadow-orange-600/20 hover:shadow-orange-600/30 hover:-translate-y-0.5"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -326,7 +325,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
               href={profileLinks.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-emerald-700 hover:bg-slate-100 rounded-lg border border-emerald-200"
+              className="p-2 text-orange-700 hover:bg-slate-100 rounded-lg border border-orange-200"
               title="View Resume Folder"
               id="mobile-nav-resume-icon"
               whileHover={{ scale: 1.1 }}
@@ -338,7 +337,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
               onClick={toggleMobileMenu}
               type="button"
               id="navbar-mobile-toggle-btn"
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500"
               aria-label="Toggle navigation menu"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -378,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
                     id={`mobile-link-${sectionId}`}
                     className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                       isActive
-                        ? 'text-emerald-700 bg-emerald-50 font-semibold border border-emerald-200'
+                        ? 'text-orange-700 bg-orange-50 font-semibold border border-orange-200'
                         : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                     whileHover={{ scale: 1.02 }}
@@ -398,7 +397,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
                 href={profileLinks.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-orange-700 bg-orange-50 border border-orange-200 flex items-center justify-center gap-2"
                 id="mobile-drawer-download-btn"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -409,7 +408,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResumeModal
               <motion.a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 flex items-center justify-center gap-2"
                 id="mobile-drawer-contact-btn"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}

@@ -28,7 +28,7 @@ export const profileLinks: ProfileLinks = {
 // ============================================================
 export const heroStats = [
   { label: 'Core Focus', value: 'Data Analytics & BI' },
-  { label: 'Primary Stack', value: 'Python • SQL • Power BI' },
+  { label: 'Primary Stack', value: 'Python | SQL | Power BI' },
   { label: 'Graduation', value: 'B.Tech CSE (2027)' },
   { label: 'Work Experience', value: 'Fintech Analytics' },
 ];
@@ -162,7 +162,7 @@ export const projectsData: ProjectItem[] = [
     ],
     githubUrl: '#',
     liveDemoUrl: '#',
-    accentColor: '#10b981', // emerald
+    accentColor: '#f97316',
     previewType: 'mutual-fund',
     architecture: ['Raw CSV Ingestion', 'Pandas Data Cleaning', 'Statistical Modeling (NumPy)', 'Power BI Dashboards'],
   },
@@ -191,7 +191,7 @@ export const projectsData: ProjectItem[] = [
     ],
     githubUrl: '#',
     liveDemoUrl: '#',
-    accentColor: '#06b6d4', // cyan
+    accentColor: '#fb923c',
     previewType: 'twitter-analytics',
     architecture: ['Export Data Parsing', 'Power Query Cleansing', 'Star Schema Modeling', 'DAX Calculated Measures'],
   },

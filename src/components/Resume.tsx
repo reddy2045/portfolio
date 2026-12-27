@@ -90,7 +90,7 @@ export const Resume: React.FC = () => {
   return (
     <motion.section
       id="resume"
-      className="relative py-16 md:py-24 bg-gradient-to-b from-slate-50/50 to-white border-b border-slate-200 overflow-hidden"
+      className="relative py-16 md:py-24 bg-gradient-to-b from-slate-50/50 to-white border-b border-[#deded8] overflow-hidden"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
@@ -98,10 +98,10 @@ export const Resume: React.FC = () => {
     >
       {/* Animated Background Particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-red-500/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-red-500/5 rounded-full blur-3xl animate-pulse delay-1000" />
         <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/3 rounded-full blur-3xl"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-500/3 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
             rotate: [0, 90, 0],
@@ -117,18 +117,18 @@ export const Resume: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Card */}
         <motion.div
-          className="relative rounded-3xl bg-white/80 backdrop-blur-sm border border-slate-200/80 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-500"
+          className="relative rounded-3xl bg-white/80 backdrop-blur-sm border border-[#deded8]/80 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-500"
           variants={cardVariants}
           whileHover="hover"
         >
           {/* Decorative Glow Rings */}
           <motion.div
-            className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-emerald-400/10 to-teal-400/10 rounded-full blur-2xl"
+            className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-red-400/10 to-red-400/10 rounded-full blur-2xl"
             animate={floatVariants.animate}
             variants={floatVariants}
           />
           <motion.div
-            className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-cyan-400/10 to-emerald-400/10 rounded-full blur-2xl"
+            className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-red-400/10 to-red-400/10 rounded-full blur-2xl"
             animate={{
               y: [0, -8, 0],
               transition: {
@@ -143,7 +143,7 @@ export const Resume: React.FC = () => {
           <div className="relative z-10 max-w-4xl">
             {/* Animated Tag */}
             <motion.div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/70 text-emerald-800 text-xs font-mono font-semibold uppercase tracking-wider mb-6"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-red-50 to-red-50 border border-red-200/70 text-[#b82d20] text-xs font-mono font-semibold uppercase tracking-wider mb-6"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
             >
@@ -151,18 +151,18 @@ export const Resume: React.FC = () => {
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                <Sparkles className="w-3.5 h-3.5 text-[#ff4a35]" />
               </motion.span>
               <span>Career & Recruitment</span>
             </motion.div>
 
             {/* Heading with Animated Gradient */}
             <motion.h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1b1b1b] tracking-tight leading-tight mb-4"
               variants={itemVariants}
             >
               Ready to work with data and{' '}
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#ff4a35] via-[#ff4a35] to-[#ff4a35] bg-clip-text text-transparent">
                 turn insights into decisions
               </span>
               ?
@@ -170,29 +170,29 @@ export const Resume: React.FC = () => {
 
             {/* Subtext */}
             <motion.p
-              className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-8"
+              className="text-base sm:text-lg text-[#686860] font-normal leading-relaxed mb-8"
               variants={itemVariants}
             >
               I'm actively interested in{' '}
-              <strong className="text-slate-900 font-semibold">Data Analyst</strong> and{' '}
-              <strong className="text-slate-900 font-semibold">Analytics Engineer</strong>{' '}
+              <strong className="text-[#1b1b1b] font-semibold">Data Analyst</strong> and{' '}
+              <strong className="text-[#1b1b1b] font-semibold">Analytics Engineer</strong>{' '}
               opportunities. Feel free to inspect my verified skill profile, project pipelines,
               or download my comprehensive resume for review.
             </motion.p>
 
             {/* Key Checklist Badges */}
             <motion.div
-              className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 text-xs font-mono text-slate-700"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 text-xs font-mono text-[#464640]"
               variants={itemVariants}
             >
               {[
-                { text: 'Python & SQL Proficient', color: 'emerald' },
-                { text: 'Power BI Dashboard Builder', color: 'cyan' },
-                { text: 'Fintech Internship Experience', color: 'teal' },
+                { text: 'Python & SQL Proficient', color: 'orange' },
+                { text: 'Power BI Dashboard Builder', color: 'amber' },
+                { text: 'Fintech Internship Experience', color: 'orange' },
               ].map((item, index) => (
                 <motion.div
                   key={index}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200 hover:border-emerald-300 transition-all duration-300 hover:shadow-sm"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-[#f7f7f4]/80 border border-[#deded8] hover:border-red-300 transition-all duration-300 hover:shadow-sm"
                   whileHover={{ scale: 1.02, x: 4 }}
                   transition={{ duration: 0.2 }}
                 >
@@ -212,7 +212,7 @@ export const Resume: React.FC = () => {
                 href={driveFolderUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 relative overflow-hidden group"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#ff4a35] to-[#ff4a35] hover:from-[#cc3525] hover:to-[#cc3525] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 relative overflow-hidden group"
                 variants={buttonVariants}
                 initial="idle"
                 whileHover="hover"
@@ -244,7 +244,7 @@ export const Resume: React.FC = () => {
               {/* Preview ATS Summary */}
               <motion.button
                 onClick={() => setIsResumeModalOpen(true)}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-semibold text-[#464640] bg-white hover:bg-[#f7f7f4] border border-slate-300 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
                 variants={buttonVariants}
                 initial="idle"
                 whileHover="hover"
@@ -254,7 +254,7 @@ export const Resume: React.FC = () => {
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  <Eye className="w-4 h-4 text-cyan-600" />
+                  <Eye className="w-4 h-4 text-[#ff4a35]" />
                 </motion.span>
                 <span>Preview ATS Summary</span>
               </motion.button>
@@ -262,13 +262,13 @@ export const Resume: React.FC = () => {
               {/* Contact Me */}
               <motion.button
                 onClick={scrollToContact}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all duration-300 group"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-medium text-[#686860] hover:text-[#1b1b1b] hover:bg-[#eeeeea] transition-all duration-300 group"
                 variants={buttonVariants}
                 initial="idle"
                 whileHover="hover"
                 whileTap="tap"
               >
-                <Mail className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
+                <Mail className="w-4 h-4 text-[#ff4a35] group-hover:scale-110 transition-transform" />
                 <span>Contact Me</span>
                 <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
               </motion.button>
@@ -276,13 +276,13 @@ export const Resume: React.FC = () => {
 
             {/* Trust Badge */}
             <motion.div
-              className="mt-8 flex items-center gap-2 text-xs text-slate-500 font-mono"
+              className="mt-8 flex items-center gap-2 text-xs text-[#85857e] font-mono"
               variants={itemVariants}
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>All credentials verified • Resume hosted on Google Drive</span>
+              <ShieldCheck className="w-4 h-4 text-[#ff4a35]" />
+              <span>All credentials verified | Resume hosted on Google Drive</span>
               <motion.span
-                className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"
+                className="inline-block w-1.5 h-1.5 rounded-full bg-red-500"
                 animate={{ scale: [1, 1.5, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />

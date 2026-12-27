@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   FolderGit2,
   Github,
@@ -196,6 +197,7 @@ export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const reduceMotion = useReducedMotion();
 
   // Extract all unique categories
   const categories = useMemo(() => {
@@ -267,83 +269,247 @@ export const Projects: React.FC = () => {
   return (
     <section
       id="projects"
-      className="relative bg-white border-b border-slate-200 overflow-hidden"
+      className="projects-minimal-section relative border-b border-[#deded8] overflow-hidden"
       style={{ scrollMarginTop: '72px' }}
     >
-      {/* Background Accent */}
-      <div className="absolute -top-40 -right-40 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="projects-minimal-bg" aria-hidden="true" />
+      <style>{`
+        .projects-minimal-section {
+          background: #f7f7f4;
+        }
+
+        .projects-minimal-bg {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 0;
+          animation: projectsBackgroundBreathe 18s ease-in-out infinite alternate;
+          background:
+            radial-gradient(circle at 5% 12%, transparent 0 82px, rgba(255, 74, 53, 0.30) 83px 84px, transparent 85px 92px, rgba(255, 74, 53, 0.24) 93px 94px, transparent 95px 104px, rgba(255, 74, 53, 0.20) 105px 106px, transparent 107px 118px, rgba(255, 74, 53, 0.16) 119px 120px, transparent 121px 132px, rgba(255, 74, 53, 0.12) 133px 134px, transparent 135px 148px, rgba(255, 74, 53, 0.09) 149px 150px, transparent 151px 165px),
+            radial-gradient(circle at 94% 65%, transparent 0 118px, rgba(255, 74, 53, 0.24) 119px 120px, transparent 121px 130px, rgba(255, 74, 53, 0.20) 131px 132px, transparent 133px 144px, rgba(255, 74, 53, 0.16) 145px 146px, transparent 147px 158px, rgba(255, 74, 53, 0.12) 159px 160px, transparent 161px 174px, rgba(255, 74, 53, 0.09) 175px 176px, transparent 177px 192px),
+            radial-gradient(circle at 55% 92%, transparent 0 92px, rgba(27, 27, 27, 0.10) 93px 94px, transparent 95px 108px, rgba(27, 27, 27, 0.08) 109px 110px, transparent 111px 126px),
+            linear-gradient(135deg, #f7f7f4 0%, #fffaf8 52%, #f7f7f4 100%);
+          opacity: 0.88;
+        }
+
+        .projects-minimal-bg::before,
+        .projects-minimal-bg::after {
+          content: "";
+          position: absolute;
+          pointer-events: none;
+        }
+
+        .projects-minimal-bg::before {
+          width: 320px;
+          height: 520px;
+          right: 5%;
+          top: 0;
+          background-image:
+            radial-gradient(circle, rgba(255, 74, 53, 0.42) 0 1.2px, transparent 1.5px),
+            radial-gradient(circle, rgba(27, 27, 27, 0.22) 0 0.9px, transparent 1.2px);
+          background-size: 28px 32px, 43px 47px;
+          background-position: 3px 5px, 17px 21px;
+          mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+          opacity: 0.55;
+          animation: projectsDottedDrift 14s ease-in-out infinite alternate;
+        }
+
+        .projects-minimal-bg::after {
+          width: 520px;
+          height: 250px;
+          left: -30px;
+          bottom: -20px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 74, 53, 0.18);
+          box-shadow:
+            0 0 0 14px rgba(255,255,255,0.35),
+            0 0 0 28px rgba(255, 74, 53, 0.08),
+            0 0 0 42px rgba(255,255,255,0.28),
+            0 0 0 56px rgba(255, 74, 53, 0.06);
+          transform: rotate(-8deg);
+          opacity: 0.72;
+          animation: projectsRingFloat 16s ease-in-out infinite alternate;
+        }
+
+        .projects-minimal-bg {
+          will-change: transform;
+        }
+
+        .projects-minimal-section::before {
+          content: "";
+          position: absolute;
+          width: 220px;
+          height: 220px;
+          left: 48%;
+          top: 16%;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 74, 53, 0.12);
+          box-shadow:
+            0 0 0 18px rgba(255, 74, 53, 0.04),
+            0 0 0 36px rgba(255, 74, 53, 0.025),
+            0 0 0 54px rgba(27, 27, 27, 0.018);
+          pointer-events: none;
+          z-index: 0;
+          animation: projectsSoftOrbit 12s ease-in-out infinite alternate;
+        }
+
+        .projects-slide-in {
+          opacity: 0;
+          animation: projectsSlideFromLeft 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes projectsSlideFromLeft {
+          from { opacity: 0; transform: translateX(-36px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes projectsBackgroundBreathe {
+          from { transform: scale(1) translate3d(0, 0, 0); }
+          to { transform: scale(1.015) translate3d(8px, -5px, 0); }
+        }
+
+        @keyframes projectsDottedDrift {
+          from { transform: translate3d(0, 0, 0); }
+          to { transform: translate3d(-18px, 24px, 0); }
+        }
+
+        @keyframes projectsRingFloat {
+          from { transform: rotate(-8deg) translate3d(0, 0, 0); }
+          to { transform: rotate(-4deg) translate3d(18px, -12px, 0); }
+        }
+
+        @keyframes projectsSoftOrbit {
+          from { transform: translate3d(-20px, 8px, 0) scale(0.94); opacity: 0.35; }
+          50% { opacity: 0.72; }
+          to { transform: translate3d(35px, -18px, 0) scale(1.08); opacity: 0.45; }
+        }
+
+        .projects-search-beam {
+          position: relative;
+          border-radius: 12px;
+        }
+
+        .projects-search-beam::before,
+        .projects-search-beam::after {
+          content: "";
+          position: absolute;
+          pointer-events: none;
+        }
+
+        .projects-search-beam::before {
+          inset: -2px;
+          border-radius: 14px;
+          border: 1px solid rgba(16, 185, 129, 0.12);
+          z-index: 11;
+          opacity: 0.9;
+        }
+
+        .projects-search-beam::after {
+          width: 28%;
+          height: 3px;
+          left: -4%;
+          bottom: -1px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.95), rgba(20, 184, 166, 0.95), transparent);
+          box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
+          z-index: 12;
+          animation: projectsSearchBeam 3.1s linear infinite;
+        }
+
+        @keyframes projectsSearchBeam {
+          0% { transform: translateX(-20%); opacity: 0; }
+          12% { opacity: 1; }
+          88% { opacity: 1; }
+          100% { transform: translateX(390%); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .projects-minimal-bg,
+          .projects-minimal-bg::before,
+          .projects-minimal-bg::after,
+          .projects-minimal-section::before,
+          .projects-search-beam::after,
+          .projects-slide-in {
+            animation: none;
+          }
+
+          .projects-slide-in {
+            opacity: 1;
+            transform: none;
+          }
+        }
+      `}</style>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-10 sm:py-12 md:py-16">
         {/* Header */}
         <div className="flex flex-col items-start mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-mono font-semibold uppercase tracking-wider">
-            <FolderGit2 className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="projects-slide-in inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[#b82d20] text-[11px] font-mono font-semibold uppercase tracking-wider">
+            <FolderGit2 className="w-3.5 h-3.5 text-[#ff4a35]" />
             <span>Project Portfolio</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mt-3">
+          <h2 className="projects-slide-in text-3xl sm:text-4xl font-extrabold text-[#1b1b1b] tracking-tight leading-tight mt-3" style={{ animationDelay: '100ms' }}>
             Featured Projects
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
-            A curated collection of data analytics, full‑stack, and AI‑powered applications built to solve real‑world problems across finance, healthcare, agriculture, and more.
+          <p className="projects-slide-in text-[#686860] text-sm sm:text-base mt-2 max-w-3xl leading-relaxed" style={{ animationDelay: '180ms' }}>
+            A curated collection of data analytics, full-stack, and AI-powered applications built to solve real-world problems across finance, healthcare, agriculture, and more.
           </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full mt-4" />
+          <div className="projects-slide-in w-16 h-1 bg-gradient-to-r from-red-500 to-red-500 rounded-full mt-4" style={{ animationDelay: '260ms' }} />
         </div>
 
         {/* Stats Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200 flex items-center gap-3">
-            <Award className="w-5 h-5 text-emerald-500" />
+          <div className="projects-slide-in p-3 rounded-xl bg-[#f7f7f4]/80 border border-[#deded8] flex items-center gap-3" style={{ animationDelay: '320ms' }}>
+            <Award className="w-5 h-5 text-red-500" />
             <div>
-              <div className="text-[10px] font-mono text-slate-500">Total Projects</div>
-              <div className="text-xl font-bold text-slate-900">{totalProjects}</div>
+              <div className="text-[10px] font-mono text-[#85857e]">Total Projects</div>
+              <div className="text-xl font-bold text-[#1b1b1b]">{totalProjects}</div>
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200 flex items-center gap-3">
-            <Code2 className="w-5 h-5 text-cyan-500" />
+          <div className="projects-slide-in p-3 rounded-xl bg-[#f7f7f4]/80 border border-[#deded8] flex items-center gap-3" style={{ animationDelay: '400ms' }}>
+            <Code2 className="w-5 h-5 text-red-500" />
             <div>
-              <div className="text-[10px] font-mono text-slate-500">Technologies</div>
-              <div className="text-xl font-bold text-slate-900">{totalTechs}</div>
+              <div className="text-[10px] font-mono text-[#85857e]">Technologies</div>
+              <div className="text-xl font-bold text-[#1b1b1b]">{totalTechs}</div>
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200 flex items-center gap-3">
+          <div className="projects-slide-in p-3 rounded-xl bg-[#f7f7f4]/80 border border-[#deded8] flex items-center gap-3" style={{ animationDelay: '480ms' }}>
             <Zap className="w-5 h-5 text-amber-500" />
             <div>
-              <div className="text-[10px] font-mono text-slate-500">Categories</div>
-              <div className="text-xl font-bold text-slate-900">{totalCategories}</div>
+              <div className="text-[10px] font-mono text-[#85857e]">Categories</div>
+              <div className="text-xl font-bold text-[#1b1b1b]">{totalCategories}</div>
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200 flex items-center gap-3">
+          <div className="projects-slide-in p-3 rounded-xl bg-[#f7f7f4]/80 border border-[#deded8] flex items-center gap-3" style={{ animationDelay: '560ms' }}>
             <Sparkles className="w-5 h-5 text-purple-500" />
             <div>
-              <div className="text-[10px] font-mono text-slate-500">Latest</div>
-              <div className="text-xl font-bold text-slate-900">2026</div>
+              <div className="text-[10px] font-mono text-[#85857e]">Latest</div>
+              <div className="text-xl font-bold text-[#1b1b1b]">2026</div>
             </div>
           </div>
         </div>
 
         {/* Search & Filter Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <div className="projects-search-beam projects-slide-in relative flex-1" style={{ animationDelay: '620ms' }}>
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 z-10" />
             <input
               type="text"
               placeholder="Search projects by title, description, or technology..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[#deded8] text-sm text-[#292927] placeholder:text-slate-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition-all relative z-10"
             />
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-            <Filter className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+          <div className="projects-slide-in flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" style={{ animationDelay: '700ms' }}>
+            <Filter className="w-3.5 h-3.5 text-[#85857e] shrink-0" />
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                   selectedCategory === cat
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                    ? 'bg-[#ff4a35] text-white shadow-sm'
+                    : 'bg-white border border-[#deded8] text-[#464640] hover:bg-[#f7f7f4]'
                 }`}
               >
                 <span className="flex items-center gap-1">
@@ -358,32 +524,32 @@ export const Projects: React.FC = () => {
         {/* Projects Grid - 5 columns */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
           {filteredProjects.length > 0 ? (
-            filteredProjects.map((project) => (
+            filteredProjects.map((project, index) => (
               <div
                 key={project.id}
                 onClick={() => openModal(project)}
-                className="group p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-300/80 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-white flex flex-col cursor-pointer"
+                className="portfolio-card-reveal group p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-[#deded8]/80 hover:border-red-300/80 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-white flex flex-col cursor-pointer"
               >
                 {/* Header with Icon & Category */}
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100 group-hover:bg-emerald-100 transition-colors">
+                    <div className="p-1.5 rounded-lg bg-red-50 text-[#ff4a35] border border-red-100 group-hover:bg-red-100 transition-colors">
                       {project.icon}
                     </div>
-                    <span className="text-[8px] sm:text-[9px] font-mono font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-full border border-slate-200 truncate max-w-[60px] sm:max-w-[80px]">
+                    <span className="text-[8px] sm:text-[9px] font-mono font-semibold text-[#85857e] bg-[#eeeeea] px-1.5 py-0.5 rounded-full border border-[#deded8] truncate max-w-[60px] sm:max-w-[80px]">
                       {project.category}
                     </span>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-red-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-1.5 leading-tight line-clamp-1">
+                <h3 className="text-xs sm:text-sm font-bold text-[#1b1b1b] group-hover:text-[#cc3525] transition-colors mb-1.5 leading-tight line-clamp-1">
                   {project.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-[10px] sm:text-xs text-slate-600 leading-relaxed flex-1 mb-3 line-clamp-2">
+                <p className="text-[10px] sm:text-xs text-[#686860] leading-relaxed flex-1 mb-3 line-clamp-2">
                   {project.description}
                 </p>
 
@@ -392,13 +558,13 @@ export const Projects: React.FC = () => {
                   {project.technologies.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200 group-hover:border-emerald-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-all duration-200 truncate max-w-[50px] sm:max-w-[70px]"
+                      className="px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-mono font-medium bg-[#eeeeea] text-[#464640] border border-[#deded8] group-hover:border-red-200 group-hover:bg-red-50 group-hover:text-[#cc3525] transition-all duration-200 truncate max-w-[50px] sm:max-w-[70px]"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.technologies.length > 3 && (
-                    <span className="px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-mono font-medium bg-slate-100 text-slate-500 border border-slate-200">
+                    <span className="px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-mono font-medium bg-[#eeeeea] text-[#85857e] border border-[#deded8]">
                       +{project.technologies.length - 3}
                     </span>
                   )}
@@ -406,7 +572,7 @@ export const Projects: React.FC = () => {
 
                 {/* Footer */}
                 <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100">
-                  <span className="text-[9px] sm:text-[10px] font-medium text-emerald-600 group-hover:text-emerald-700 flex items-center gap-0.5 transition-colors">
+                  <span className="text-[9px] sm:text-[10px] font-medium text-[#ff4a35] group-hover:text-[#cc3525] flex items-center gap-0.5 transition-colors">
                     View Project
                     <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
@@ -417,7 +583,7 @@ export const Projects: React.FC = () => {
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
+                        className="p-1 rounded-lg hover:bg-[#eeeeea] text-[#85857e] hover:text-[#292927] transition-colors"
                         aria-label="GitHub"
                       >
                         <Github className="w-3.5 h-3.5" />
@@ -429,7 +595,7 @@ export const Projects: React.FC = () => {
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="p-1 rounded-lg hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 transition-colors"
+                        className="p-1 rounded-lg hover:bg-red-50 text-[#85857e] hover:text-[#ff4a35] transition-colors"
                         aria-label="Live Demo"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -440,8 +606,8 @@ export const Projects: React.FC = () => {
               </div>
             ))
           ) : (
-            <div className="col-span-full text-center py-12 text-slate-500">
-              <div className="text-4xl mb-3">🔍</div>
+            <div className="col-span-full text-center py-12 text-[#85857e]">
+              <Search className="w-10 h-10 mx-auto mb-3 text-[#85857e]" aria-hidden="true" />
               <p className="font-medium">No projects match your filters</p>
               <p className="text-sm">Try adjusting your search or filter criteria</p>
             </div>
@@ -452,34 +618,47 @@ export const Projects: React.FC = () => {
       {/* ============================================================ */}
       {/* PROJECT DETAIL MODAL */}
       {/* ============================================================ */}
-      {modalOpen && selectedProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-300"
-          onClick={closeModal}
-        >
-          <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl animate-in slide-in-from-bottom-10 duration-300"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {selectedProject && (
+        <AnimatePresence>
+          {modalOpen && (
+            <motion.div
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+              onClick={closeModal}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0.1 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${selectedProject.title} project details`}
+                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.97 }}
+                transition={{ duration: reduceMotion ? 0.12 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+              >
             {/* Close Button */}
             <button
               onClick={closeModal}
-              className="sticky top-4 right-4 float-end z-10 p-2 rounded-full bg-white/90 hover:bg-white border border-slate-200 shadow-md transition-all hover:scale-105"
+              className="sticky top-4 right-4 float-end z-10 p-2 rounded-full bg-white/90 hover:bg-white border border-[#deded8] shadow-md transition-all hover:scale-105"
             >
-              <X className="w-5 h-5 text-slate-600" />
+              <X className="w-5 h-5 text-[#686860]" />
             </button>
 
             <div className="px-6 sm:px-8 pb-8 pt-2">
               {/* Category Badge */}
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+                <div className="p-2.5 rounded-xl bg-red-50 text-[#ff4a35] border border-red-100">
                   {selectedProject.icon}
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#eeeeea] text-[#464640] border border-[#deded8]">
                   {selectedProject.category}
                 </span>
                 {selectedProject.date && (
-                  <span className="text-xs font-mono text-slate-500 flex items-center gap-1">
+                  <span className="text-xs font-mono text-[#85857e] flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" />
                     {selectedProject.date}
                   </span>
@@ -487,26 +666,26 @@ export const Projects: React.FC = () => {
               </div>
 
               {/* Title */}
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1b1b1b] tracking-tight mb-4">
                 {selectedProject.title}
               </h2>
 
               {/* Full Description */}
-              <p className="text-slate-700 text-base leading-relaxed mb-6">
+              <p className="text-[#464640] text-base leading-relaxed mb-6">
                 {selectedProject.fullDescription}
               </p>
 
               {/* Highlights */}
               {selectedProject.highlights && selectedProject.highlights.length > 0 && (
-                <div className="mb-6 p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                  <h4 className="text-xs font-mono font-semibold text-emerald-800 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <div className="mb-6 p-4 rounded-xl bg-red-50/70 border border-red-100">
+                  <h4 className="text-xs font-mono font-semibold text-[#b82d20] uppercase tracking-wider mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
                     Key Highlights
                   </h4>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {selectedProject.highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
-                        <span className="text-emerald-500 mt-0.5">✦</span>
+                      <li key={idx} className="flex items-start gap-2 text-sm text-[#464640]">
+                        <Sparkles className="w-3.5 h-3.5 text-red-500 mt-0.5 shrink-0" aria-hidden="true" />
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -516,14 +695,14 @@ export const Projects: React.FC = () => {
 
               {/* Technologies */}
               <div className="mb-6">
-                <h4 className="text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider mb-2.5">
+                <h4 className="text-xs font-mono font-semibold text-[#85857e] uppercase tracking-wider mb-2.5">
                   Technologies & Tools
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200"
+                      className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#eeeeea] text-[#464640] border border-[#deded8]"
                     >
                       {tech}
                     </span>
@@ -538,7 +717,7 @@ export const Projects: React.FC = () => {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition-all hover:scale-105"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#eeeeea] hover:bg-slate-200 text-[#292927] font-medium transition-all hover:scale-105"
                   >
                     <Github className="w-4 h-4" />
                     <span>View Code</span>
@@ -549,7 +728,7 @@ export const Projects: React.FC = () => {
                     href={selectedProject.demoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-all hover:scale-105 shadow-md shadow-emerald-600/25"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ff4a35] hover:bg-[#cc3525] text-white font-medium transition-all hover:scale-105 shadow-md shadow-[#ff4a35]/25"
                   >
                     <ArrowUpRight className="w-4 h-4" />
                     <span>Live Demo</span>
@@ -557,14 +736,16 @@ export const Projects: React.FC = () => {
                 )}
                 <button
                   onClick={closeModal}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#deded8] hover:bg-[#f7f7f4] text-[#464640] font-medium transition-all"
                 >
                   Close
                 </button>
               </div>
             </div>
-          </div>
-        </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       )}
     </section>
   );
